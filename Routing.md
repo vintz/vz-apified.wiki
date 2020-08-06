@@ -93,3 +93,27 @@ With this code, you'll have the following possible URI:
 * http://localhost:2010/device/turnon
 * http://localhost:2010/device/turnoff
 
+## Route parameters
+Route parameters are URL segments used to capture the values specified at their position in the URL. To add a route parameter, you just have to add a second true parameter in the decorator used and a parameter named id in the corresponding method.
+
+```typescript
+import {VzApified, GET_REST} from 'vz-apified';
+
+class TestApified extends VzApified
+{
+     @GET_REST('Contatenate two strings', true)
+     public Concatenate(first: string, second: string, id: string)
+     {
+         return Promise.resolve(id + ' : ' + first+second);
+     }
+ 
+}
+
+const test = new TestApified(2010);
+test.Start();
+```
+
+In this example, if you call http://localhost:2010/Concatenate/Titi?first=Test1&second=second, you'll receive the following answer:
+```
+Titi : Test1second
+```
