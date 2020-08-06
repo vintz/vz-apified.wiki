@@ -117,3 +117,5 @@ In this example, if you call http://localhost:2010/Concatenate/Titi?first=Test1&
 ```
 Titi : Test1second
 ```
+
+Route parameters can be used into the server class (extending VzApified) or in any router.
