@@ -95,7 +95,7 @@ With this code, you'll have the following possible URI:
 
 ## Route parameters
 Route parameters are URL segments used to capture the values specified at their position in the URL. To add a route parameter, you just have to add a second true parameter in the decorator used and a parameter named id in the corresponding method.
-
+ 
 ```typescript
 import {VzApified, GET_REST} from 'vz-apified';
 
@@ -116,6 +116,28 @@ test.Start();
 In this example, if you call http://localhost:2010/Concatenate/Titi?first=Test1&second=second, you'll receive the following answer:
 ```
 Titi : Test1second
+```
+If you need to add more than one route parameters or use another name for your route parameter, you can replace the second decorator method with an array of the parameter's names.
+```typescript
+import {VzApified, GET_REST} from 'vz-apified';
+
+class TestApified extends VzApified
+{
+     @GET_REST('Contatenate two strings', ['testId', 'testId2'])
+     public Concatenate(first: string, second: string, testId: string, testId2: string)
+     {
+         return Promise.resolve(testId + ' : ' + testId2);
+     }
+ 
+}
+
+const test = new TestApified(2010);
+test.Start();
+```
+
+If you call http://localhost:2010/Concatenate/Titi/toto?first=Test1&second=second, you'll receive the following answer:
+```
+Titi : toto
 ```
 
 Route parameters can be used into the server class (extending VzApified) or in any router.
